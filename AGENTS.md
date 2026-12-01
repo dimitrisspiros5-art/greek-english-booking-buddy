@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the four booking screens as separate typed TanStack routes with shared client context; demo appointments live only in memory and require no backend or browser storage.
+- Keep booking availability, totals and submission validation in the browser-safe booking module so the same rules can be unit tested.
+- Define visual roles and reusable layout styles in the global design system, and use Button variants for booking selections and actions.
