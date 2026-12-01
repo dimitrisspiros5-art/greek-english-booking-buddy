@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { BrandLogo } from '@/components/brand/logo';
 import { useBooking } from './provider';
 import type { ReactNode } from 'react';
 
@@ -9,7 +8,6 @@ export function BookingShell({ children, step, back }: { children: ReactNode; st
   const { lang, setLang } = useBooking();
   return <div className="app-shell">
     <header className="site-header">
-      <Link to="/" className="wordmark" aria-label="TG Barber Studio"><BrandLogo inline size="sm" /></Link>
       <div className="language-control" aria-label={lang === 'el' ? 'Γλώσσα' : 'Language'}>
         <Button variant="ghost" size="sm" aria-pressed={lang === 'el'} className={lang === 'el' ? 'language-active' : ''} onClick={() => setLang('el')}>ΕΛ</Button><span>/</span>
         <Button variant="ghost" size="sm" aria-pressed={lang === 'en'} className={lang === 'en' ? 'language-active' : ''} onClick={() => setLang('en')}>EN</Button>
