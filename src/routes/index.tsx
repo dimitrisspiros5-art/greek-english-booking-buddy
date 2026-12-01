@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight, CalendarDays, MapPin, Scissors } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BookingShell } from '@/components/booking/shell';
+import { BrandLogo } from '@/components/brand/logo';
 import { useBooking } from '@/components/booking/provider';
 import { pageMeta } from '@/lib/page-meta';
 import thomas from '@/assets/thomas.webp.asset.json';
@@ -12,9 +13,9 @@ function Index() {
   const { lang, setSelected, setEditing, setNotice } = useBooking();
   const el = lang === 'el';
   return <BookingShell><div className="home-content">
-    <div className="studio-seal" aria-hidden="true"><span className="seal-top">ARGOSTOLI · KEFALONIA</span><span className="seal-monogram">TG<span className="seal-dot">.</span></span><div className="seal-bottom"><span/><Scissors size={26} strokeWidth={1.3}/><span/></div></div>
+    <div className="studio-seal" aria-hidden="true"><span className="seal-top">ARGOSTOLI · KEFALONIA</span><span className="seal-monogram">TG</span><div className="seal-bottom"><span/><Scissors size={26} strokeWidth={1.3}/><span/></div></div>
     <p className="eyebrow home-eyebrow">{el ? 'ΑΝΔΡΙΚΗ ΠΕΡΙΠΟΙΗΣΗ. ΜΕ ΧΑΡΑΚΤΗΡΑ.' : 'MEN’S GROOMING. WITH CHARACTER.'}</p>
-    <h1 className="home-title">TG BARBER<br/><span>STUDIO</span></h1>
+    <h1 className="home-title"><BrandLogo size="lg" /></h1>
     <p className="home-address"><MapPin size={16}/>{el ? 'Σωτήρος 10, Αργοστόλι' : '10 Sotiros St, Argostoli'}</p>
     <div className="home-actions"><Button variant="booking" size="action" asChild><Link to="/services" onClick={() => { setSelected([]); setEditing(false); setNotice(null); }}><CalendarDays/>{el ? 'Κλείσε ραντεβού' : 'Book an appointment'}<ArrowUpRight className="action-arrow"/></Link></Button>
     <Button variant="outline" size="action" asChild><Link to="/appointments" onClick={() => setNotice(null)}>{el ? 'Τα ραντεβού μου' : 'My appointments'}<ArrowUpRight className="action-arrow"/></Link></Button></div>
