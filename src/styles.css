@@ -161,7 +161,8 @@
 }
 
 .app-shell { min-height: 100svh; display: flex; flex-direction: column; }
-.site-header { height: 92px; margin: 0 auto; width: min(1120px, calc(100% - 64px)); display: flex; align-items: center; justify-content: flex-end; border-bottom: 1px solid var(--border); }
+.site-header { height: 92px; margin: 0 auto; width: min(1120px, calc(100% - 64px)); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--border); }
+.header-logo { color: inherit; }
 /* --- TG Barber Studio wordmark: serif monogram + letterspaced name line --- */
 .brand-logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; font-size: 10px; gap: 0.5em; }
 .brand-logo-mark, .brand-logo-name { font-family: 'Playfair Display', 'Times New Roman', Georgia, serif; }
