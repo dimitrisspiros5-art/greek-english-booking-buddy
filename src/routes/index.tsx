@@ -13,7 +13,6 @@ function Index() {
   const { lang, setSelected, setEditing, setNotice } = useBooking();
   const el = lang === 'el';
   return <BookingShell><div className="home-content">
-    <div className="studio-seal" aria-hidden="true"><span className="seal-top">ARGOSTOLI · KEFALONIA</span><span className="seal-monogram">TG</span><div className="seal-bottom"><span/><Scissors size={26} strokeWidth={1.3}/><span/></div></div>
     <p className="eyebrow home-eyebrow">{el ? 'ΑΝΔΡΙΚΗ ΠΕΡΙΠΟΙΗΣΗ. ΜΕ ΧΑΡΑΚΤΗΡΑ.' : 'MEN’S GROOMING. WITH CHARACTER.'}</p>
     <h1 className="home-title"><BrandLogo size="lg" /></h1>
     <p className="home-address"><MapPin size={16}/>{el ? 'Σωτήρος 10, Αργοστόλι' : '10 Sotiros St, Argostoli'}</p>

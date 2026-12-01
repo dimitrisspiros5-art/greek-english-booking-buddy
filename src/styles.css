@@ -180,12 +180,6 @@
 .language-control .language-active { color: var(--primary); font-weight: 700; }
 .home-main { flex: 1; width: 100%; }
 .home-content { max-width: 420px; margin: 0 auto; padding: 58px 0 38px; text-align: center; }
-.studio-seal { width: 154px; height: 154px; border: 1px solid var(--border); border-radius: 50%; margin: 0 auto 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.seal-top { font-size: 7px; font-weight: 600; }
-.seal-monogram { font-family: 'Playfair Display', 'Times New Roman', Georgia, serif; font-size: 62px; line-height: 1.1; font-weight: 600; }
-.seal-dot { color: var(--primary); }
-.seal-bottom { display: flex; gap: 9px; align-items: center; color: var(--primary); }
-.seal-bottom span { width: 20px; height: 1px; background: var(--border); }
 .eyebrow { font-size: 10px; font-weight: 650; color: var(--primary); margin-bottom: 12px; }
 .home-title { font-size: 48px; line-height: 1.14; font-weight: 800; }
 .home-title > span { font-weight: 450; }
@@ -282,9 +276,7 @@
 @media (min-width: 768px) and (min-height: 1000px) { .home-content { padding-top: 100px; } }
 @media (max-width: 600px) {
   .site-header { height: 72px; width: calc(100% - 40px); }
-  .home-content { width: calc(100% - 48px); padding: 38px 0 30px; max-width: 380px; }
-  .studio-seal { width: 128px; height: 128px; margin-bottom: 27px; }
-  .seal-monogram { font-size: 56px; }
+  .home-content { width: calc(100% - 48px); padding: 44px 0 30px; max-width: 380px; }
   .home-title { font-size: 39px; }
   .brand-logo-lg { font-size: 21px; }
   .home-eyebrow { font-size: 8px; }
