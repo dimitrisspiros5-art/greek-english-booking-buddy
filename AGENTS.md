@@ -32,5 +32,5 @@ use the editor.
 ## Application architecture
 - Keep the four booking screens as separate typed TanStack routes with shared client context; demo appointments live only in memory and require no backend or browser storage.
 - Keep booking availability, totals and submission validation in the browser-safe booking module so the same rules can be unit tested.
-- Scope fictional occupied slots to the current calendar month; future months remain empty while opening-hour and duration constraints still apply, so distant dates do not show invented reservations.
+- Derive slots, closed-date guards and demo occupancy from the shared booking module for both booking and rescheduling; measure the empty-availability horizon in calendar days to avoid month-boundary and DST inconsistencies.
 - Define visual roles and reusable layout styles in the global design system, and use Button variants for booking selections and actions.

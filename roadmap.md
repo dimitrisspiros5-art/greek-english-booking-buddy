@@ -4,3 +4,4 @@
 - [x] Verify the booking flow and mobile layout with tests and browser checks.
 - [x] Update service prices and durations in both languages and verify booking totals.
 - [x] Add full calendar picker on the Day & time screen with future-month navigation, past-date disabling, and Greek/English localization.
+- [ ] Apply weekly opening hours, Sunday closure and the 21-day demo-availability horizon; verify booking and rescheduling in both languages.
