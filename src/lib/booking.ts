@@ -3,8 +3,8 @@ export type Barber = 'thomas' | 'nikos' | 'any';
 export const services = [
   { id: 'haircut', el: 'Κούρεμα', en: 'Haircut', minutes: 30, price: 12, icon: 'scissors' },
   { id: 'beard', el: 'Μούσια', en: 'Beard trim', minutes: 5, price: 5, icon: 'razor' },
-  { id: 'combo', el: 'Κούρεμα & Μούσια', en: 'Haircut & beard', minutes: 40, price: 16, icon: 'combo' },
-  { id: 'shave', el: 'Παραδοσιακό ξύρισμα', en: 'Traditional shave', minutes: 20, price: 10, icon: 'shave' },
+  { id: 'combo', el: 'Κούρεμα & Μούσια', en: 'Haircut & beard', minutes: 35, price: 15, icon: 'combo' },
+  { id: 'shave', el: 'Παραδοσιακό ξύρισμα', en: 'Traditional shave', minutes: 20, price: 8, icon: 'shave' },
 ] as const;
 export const times = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '17:00', '17:30', '18:00', '18:30'];
 export type Appointment = { services: string[]; barber: Barber; day: string; time: string; name: string; phone: string };

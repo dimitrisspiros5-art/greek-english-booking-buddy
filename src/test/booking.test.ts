@@ -8,6 +8,19 @@ describe('Demo booking rules', () => {
   it('prices a beard trim at 5 euros for 5 minutes', () => {
     expect(totals(['beard'])).toEqual({ price: 5, minutes: 5 });
   });
+  it('prices a haircut and beard at 15 euros for 35 minutes', () => {
+    expect(totals(['combo'])).toEqual({ price: 15, minutes: 35 });
+  });
+  it('prices a traditional shave at 8 euros for 20 minutes', () => {
+    expect(totals(['shave'])).toEqual({ price: 8, minutes: 20 });
+  });
+  it('adds the updated service prices and durations together', () => {
+    expect(totals(['combo', 'shave'])).toEqual({ price: 23, minutes: 55 });
+  });
+  it('uses the updated combined duration when validating availability', () => {
+    expect(validBooking(['combo', 'shave'], '2026-12-02', '11:30', 'Alex Demo', '6900000000', 'any')).toBe(true);
+    expect(validBooking(['combo', 'shave'], '2026-12-02', '12:00', 'Alex Demo', '6900000000', 'any')).toBe(false);
+  });
   it('requires at least one service', () => {
     expect(validBooking([], '2026-12-02', '09:00', 'Demo', '6900000000', 'any')).toBe(false);
   });
