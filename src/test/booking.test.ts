@@ -1,7 +1,32 @@
-import { describe, expect, it } from 'vitest';
-import { totals, validBooking, isAvailable, isBookableDay, minBookableDay, windowDays, windowStartFor } from '@/lib/booking';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { totals, validBooking, isAvailable, isBookableDay, minBookableDay, windowDays, windowStartFor, times } from '@/lib/booking';
 
 describe('Demo booking rules', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2026, 11, 5, 12));
+  });
+  afterEach(() => vi.useRealTimers());
+  it('keeps future months empty for every barber, including across the year boundary', () => {
+    for (const day of ['2027-01-01', '2027-02-18', '2028-12-02']) {
+      for (const barber of ['thomas', 'nikos', 'any'] as const) {
+        expect(times.every(time => isAvailable(day, time, barber, 30))).toBe(true);
+        expect(validBooking(['haircut'], day, '12:30', 'Alex Demo', '6900000000', barber, '2026-12-06')).toBe(true);
+      }
+    }
+  });
+  it('keeps fictional occupied slots only in the current month as time advances', () => {
+    expect(isAvailable('2026-12-18', '12:30', 'any', 30)).toBe(false);
+    expect(isAvailable('2027-01-18', '12:30', 'any', 30)).toBe(true);
+    vi.setSystemTime(new Date(2027, 0, 5, 12));
+    expect(isAvailable('2027-01-18', '12:30', 'any', 30)).toBe(false);
+    expect(isAvailable('2027-02-18', '12:30', 'any', 30)).toBe(true);
+  });
+  it('still respects opening hours for long services in otherwise empty months', () => {
+    expect(isAvailable('2027-02-18', '14:30', 'any', 55)).toBe(false);
+    expect(isAvailable('2027-02-18', '18:30', 'any', 55)).toBe(false);
+    expect(isAvailable('2027-02-18', '12:30', 'any', 55)).toBe(true);
+  });
   it('prices a haircut at 12 euros for 30 minutes', () => {
     expect(totals(['haircut'])).toEqual({ price: 12, minutes: 30 });
   });

@@ -37,7 +37,7 @@ export function windowStartFor(day: string, minDay: string, count = 5) {
 export function totals(ids: string[]) {
   return services.filter(s => ids.includes(s.id)).reduce((a, s) => ({ price: a.price + s.price, minutes: a.minutes + s.minutes }), { price: 0, minutes: 0 });
 }
-export function isAvailable(day: string, time: string, barber: Barber, duration: number) {
+export function isAvailable(day: string, time: string, barber: Barber, duration: number, now = new Date()) {
   const index = times.indexOf(time);
   if (index < 0 || !DAY_PATTERN.test(day)) return false;
   const [hour, minute] = time.split(':').map(Number);
@@ -45,6 +45,8 @@ export function isAvailable(day: string, time: string, barber: Barber, duration:
   const start = hour * 60 + minute;
   const end = start + duration;
   if ((start < 900 && end > 900) || end > 1140) return false;
+  // Only the current month has fictional bookings; later months start empty.
+  if (day.slice(0, 7) > toDayString(now).slice(0, 7)) return true;
   const offset = (Number(day.slice(-2)) + (barber === 'nikos' ? 1 : 0)) % 3;
   const occupied = [600 + offset * 30, 750, 1050];
   return occupied.every(b => end <= b || start >= b + 30);
