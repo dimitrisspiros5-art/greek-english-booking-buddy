@@ -248,6 +248,15 @@
 .day-choice { height: 76px; flex-direction: column; gap: 6px; padding: 10px 3px; box-shadow: var(--surface-shadow); }
 .day-choice > span { font-size: 11px; text-transform: capitalize; font-weight: 400; }
 .day-choice > strong { font-size: 21px; font-weight: 550; }
+.calendar-trigger { width: 100%; margin-top: 10px; height: 44px; justify-content: space-between; padding: 0 14px; font-size: 12px; font-weight: 500; box-shadow: var(--surface-shadow); }
+.calendar-trigger > span { display: inline-flex; align-items: center; gap: 8px; }
+.calendar-trigger > span > svg { color: var(--primary); }
+.calendar-trigger-date { color: var(--muted-foreground); font-size: 11px; font-weight: 400; text-transform: capitalize; }
+.calendar-popover { border-color: var(--border); background: var(--card); color: var(--foreground); box-shadow: 0 12px 32px oklch(0.22 0.015 70 / 0.1), 0 2px 6px var(--surface-shadow-ink); border-radius: calc(var(--radius) + 4px); overflow: hidden; }
+.booking-calendar { font-family: var(--font-sans); background: var(--card); [--cell-size:2.35rem]; }
+.booking-calendar .rdp-caption_label { text-transform: capitalize; font-weight: 600; color: var(--foreground); }
+.calendar-footer { border-top: 1px solid var(--border); background: var(--background); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; color: var(--muted-foreground); }
+.calendar-footer strong { color: var(--foreground); font-weight: 600; text-transform: capitalize; }
 .time-section { margin-top: 26px; }
 .time-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
 .time-choice { height: 43px; font-size: 12px; padding: 4px; box-shadow: var(--surface-shadow); }

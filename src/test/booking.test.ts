@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { totals, validBooking, isAvailable } from '@/lib/booking';
+import { totals, validBooking, isAvailable, isBookableDay, minBookableDay, windowDays, windowStartFor } from '@/lib/booking';
 
 describe('Demo booking rules', () => {
   it('prices a haircut at 12 euros for 30 minutes', () => {
@@ -39,5 +39,21 @@ describe('Demo booking rules', () => {
   });
   it('prevents a long appointment from overlapping a booked slot', () => {
     expect(isAvailable('2026-12-02', '12:00', 'any', 40)).toBe(false);
+  });
+  it('disables past dates and allows far-future dates in the calendar', () => {
+    const now = new Date(2026, 11, 5, 12);
+    expect(minBookableDay(now)).toBe('2026-12-06');
+    expect(isBookableDay('2026-12-04', now)).toBe(false);
+    expect(isBookableDay('2026-12-05', now)).toBe(false);
+    expect(isBookableDay('2026-12-06', now)).toBe(true);
+    expect(isBookableDay('2027-02-18', now)).toBe(true);
+    expect(validBooking(['haircut'], '2026-12-04', '09:00', 'Alex Demo', '6900000000', 'any', '2026-12-06')).toBe(false);
+    expect(validBooking(['haircut'], '2027-02-18', '09:00', 'Alex Demo', '6900000000', 'any', '2026-12-06')).toBe(true);
+  });
+  it('aligns the 5-day quick row with a date chosen from the full calendar', () => {
+    expect(windowStartFor('2026-12-08', '2026-12-06')).toBe('2026-12-06');
+    const futureStart = windowStartFor('2027-02-18', '2026-12-06');
+    expect(futureStart).toBe('2027-02-16');
+    expect(windowDays(futureStart, 5)).toContain('2027-02-18');
   });
 });

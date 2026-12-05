@@ -3,3 +3,4 @@
 - [x] Implement demo booking validation, rescheduling and cancellation.
 - [x] Verify the booking flow and mobile layout with tests and browser checks.
 - [x] Update service prices and durations in both languages and verify booking totals.
+- [x] Add full calendar picker on the Day & time screen with future-month navigation, past-date disabling, and Greek/English localization.
