@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -16,7 +16,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        booking: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        booking: "bg-primary text-primary-foreground shadow-action hover:bg-primary-hover",
         choice: "border border-border bg-card text-foreground hover:border-primary hover:bg-accent",
         selected: "border border-primary bg-accent text-foreground",
         slot: "border border-border bg-card text-foreground hover:border-primary hover:bg-accent disabled:border-border disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60",
@@ -27,7 +27,7 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
-        action: "min-h-14 px-6 py-4 text-sm rounded-md",
+        action: "min-h-14 px-6 py-4 text-sm rounded-lg",
       },
     },
     defaultVariants: {
