@@ -34,3 +34,4 @@ use the editor.
 - Keep booking availability, totals and submission validation in the browser-safe booking module so the same rules can be unit tested.
 - Derive slots, closed-date guards and demo occupancy from the shared booking module for both booking and rescheduling; measure the empty-availability horizon in calendar days to avoid month-boundary and DST inconsistencies.
 - Define visual roles and reusable layout styles in the global design system, and use Button variants for booking selections and actions.
+- Use the shared accessible Dialog for the full date picker, with a localized close control and an inert quick-date view while open, so focus and date selection stay exclusive.

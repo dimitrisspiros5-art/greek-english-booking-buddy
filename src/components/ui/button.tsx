@@ -18,9 +18,9 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         booking: "bg-primary text-primary-foreground shadow-action hover:bg-primary-hover",
         choice: "border border-border bg-card text-foreground hover:border-primary hover:bg-accent",
-        selected: "border border-primary bg-accent text-foreground",
+        selected: "border border-primary bg-card text-foreground",
         slot: "border border-border bg-card text-foreground hover:border-primary hover:bg-accent disabled:border-border disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60",
-        activeSlot: "border border-primary bg-primary text-primary-foreground hover:bg-primary-hover",
+        activeSlot: "border border-primary bg-card text-foreground hover:bg-accent",
       },
       size: {
         default: "h-9 px-4 py-2",

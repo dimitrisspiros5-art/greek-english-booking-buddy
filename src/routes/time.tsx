@@ -6,7 +6,7 @@ import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Scissors } 
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Input } from '@/components/ui/input';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { BookingShell, PageTitle } from '@/components/booking/shell';
 import { useBooking } from '@/components/booking/provider';
 import { minBookableDay, isBookableDay, openingShifts, timesForDay, parseDay, toDayString, shiftDay, windowDays, windowStartFor, formatDay, totals, services, barberName, validBooking, isAvailable } from '@/lib/booking';
@@ -61,17 +61,18 @@ function Time() {
   return <BookingShell step={2} back={editing ? '/appointments' : '/services'}><PageTitle eyebrow={el ? (editing ? 'ΑΛΛΑΓΗ ΡΑΝΤΕΒΟΥ' : 'ΤΟ ΡΑΝΤΕΒΟΥ ΣΟΥ') : (editing ? 'RESCHEDULE' : 'YOUR APPOINTMENT')} title={el ? 'Μέρα & Ώρα' : 'Day & time'} subtitle={el ? 'Μια στιγμή για τον εαυτό σου.' : 'A moment for yourself.'}/>
     <div className="compact-summary"><Scissors size={19}/><span>{services.filter(s => ids.includes(s.id)).map(s => s[lang]).join(' + ')}<small>{barberName(chosenBarber, lang)} · {total.minutes}{el ? ' λεπτά' : ' min'}</small></span><strong>{total.price} €</strong></div>
     <form onSubmit={confirm} noValidate>
-    <section className="date-section"><div className="section-heading"><h2>{formatDay(day, lang, { month: 'long', year: 'numeric' })}</h2><div className="flex gap-1"><Button variant="ghost" size="icon" type="button" disabled={windowStart <= minDay} aria-label={el ? 'Προηγούμενες ημέρες' : 'Previous days'} onClick={() => shiftWindow(-5)}><ChevronLeft/></Button><Button variant="ghost" size="icon" type="button" aria-label={el ? 'Επόμενες ημέρες' : 'Next days'} onClick={() => shiftWindow(5)}><ChevronRight/></Button></div></div>
+    <section className="date-section"><div className={calendarOpen ? 'quick-days invisible' : 'quick-days'} aria-hidden={calendarOpen} inert={calendarOpen}><div className="section-heading"><h2>{formatDay(day, lang, { month: 'long', year: 'numeric' })}</h2><div className="flex gap-1"><Button variant="ghost" size="icon" type="button" disabled={windowStart <= minDay} aria-label={el ? 'Προηγούμενες ημέρες' : 'Previous days'} onClick={() => shiftWindow(-5)}><ChevronLeft/></Button><Button variant="ghost" size="icon" type="button" aria-label={el ? 'Επόμενες ημέρες' : 'Next days'} onClick={() => shiftWindow(5)}><ChevronRight/></Button></div></div>
     <div className="day-grid">{visibleDays.map(d => <Button key={d} type="button" variant={day === d ? 'activeSlot' : 'choice'} className="day-choice" disabled={!isBookableDay(d)} title={openingShifts(d).length === 0 ? closedSunday : undefined} aria-label={`${formatDay(d, lang, { weekday: 'long', day: 'numeric', month: 'long' })}${openingShifts(d).length === 0 ? ` · ${closedSunday}` : ''}`} aria-pressed={day === d} onClick={() => pickDay(d)}><span>{formatDay(d, lang, { weekday: 'short' }).replace('.', '')}</span><strong>{Number(d.slice(-2))}</strong></Button>)}</div>
-    <p className="demo-note">{closedSunday}</p>
-    <Popover open={calendarOpen} onOpenChange={open => { if (open) setCalendarMonth(parseDay(day)); setCalendarOpen(open); }}>
-      <PopoverTrigger asChild>
+    <p className="demo-note">{closedSunday}</p></div>
+    <Dialog open={calendarOpen} onOpenChange={open => { if (open) setCalendarMonth(parseDay(day)); setCalendarOpen(open); }}>
+      <DialogTrigger asChild>
         <Button type="button" variant="choice" className="calendar-trigger" aria-expanded={calendarOpen}>
           <span><CalendarDays size={15}/>{el ? 'Πλήρες ημερολόγιο' : 'Full calendar'}</span>
           <span className="calendar-trigger-date">{formatDay(day, lang, { weekday: 'short', day: 'numeric', month: 'short' })}</span>
         </Button>
-      </PopoverTrigger>
-      <PopoverContent align="center" sideOffset={8} collisionPadding={16} className="calendar-popover w-auto p-0">
+      </DialogTrigger>
+      <DialogContent className="calendar-dialog pointer-events-auto" closeLabel={el ? 'Κλείσιμο ημερολογίου' : 'Close calendar'} aria-describedby={undefined}>
+        <div className="calendar-dialog-heading"><CalendarDays size={18}/><DialogTitle>{el ? 'Πλήρες ημερολόγιο' : 'Full calendar'}</DialogTitle></div>
         <Calendar
           mode="single"
           required
@@ -88,9 +89,9 @@ function Time() {
           className="booking-calendar pointer-events-auto"
         />
          <div className="calendar-footer"><span>{el ? 'Επιλεγμένη' : 'Selected'}</span><strong>{formatDay(day, lang, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}</strong><span>{closedSunday}</span></div>
-      </PopoverContent>
-    </Popover></section>
-    <section className="time-section"><h2 className="section-heading">{el ? 'Διαθέσιμες ώρες' : 'Available times'}<Clock size={15}/></h2><p className="demo-note">{hours || closedSunday}</p><div className="time-grid">{times.map(t => <Button key={t} type="button" variant={time === t ? 'activeSlot' : 'slot'} className="time-choice" disabled={!isAvailable(day, t, chosenBarber, total.minutes)} aria-pressed={time === t} onClick={() => setTime(t)}>{t}</Button>)}</div><div className="availability-key"><span><i className="available-key"/>{el ? 'Διαθέσιμη' : 'Available'}</span><span><i className="unavailable-key"/>{el ? 'Κλεισμένη' : 'Booked'}</span></div></section>
+      </DialogContent>
+    </Dialog></section>
+    <section className="time-section"><h2 className="section-heading">{el ? 'Διαθέσιμες ώρες' : 'Available times'}<Clock size={15}/></h2><p className="opening-hours"><span>{el ? 'Ωράριο' : 'Opening hours'}</span><strong>{hours || closedSunday}</strong></p><div className="time-grid">{times.map(t => <Button key={t} type="button" variant={time === t ? 'activeSlot' : 'slot'} className="time-choice" disabled={!isAvailable(day, t, chosenBarber, total.minutes)} aria-pressed={time === t} onClick={() => setTime(t)}>{t}</Button>)}</div><div className="availability-key"><span><i className="available-key"/>{el ? 'Διαθέσιμη' : 'Available'}</span><span><i className="unavailable-key"/>{el ? 'Κλεισμένη' : 'Booked'}</span></div></section>
     {!editing && <section className="contact-section"><h2 className="section-heading">{el ? 'Δοκιμαστικά στοιχεία' : 'Demo details'}</h2><div className="contact-grid"><label>{el ? 'Όνομα' : 'Name'}<Input value={name} onChange={e => setName(e.target.value)} placeholder={el ? 'π.χ. Αλέξης Δοκιμή' : 'e.g. Alex Demo'} autoComplete="off" required/></label><label>{el ? 'Τηλέφωνο' : 'Phone'}<Input type="tel" value={phone} onChange={e => setPhone(e.target.value)} placeholder="690 000 0000" autoComplete="off" required/></label></div></section>}
     {error && <p className="form-error" role="alert">{el ? 'Επίλεξε διαθέσιμη ώρα και συμπλήρωσε όνομα και τηλέφωνο.' : 'Choose an available time and fill in your name and phone.'}</p>}
     <div className="booking-bottom"><Button variant="booking" size="action" className="w-full" type="submit">{el ? (editing ? 'Αποθήκευση νέας ώρας' : 'Επιβεβαίωση ραντεβού') : (editing ? 'Save new time' : 'Confirm appointment')}<ArrowRight className="action-arrow"/></Button><p className="demo-note">{el ? 'Μόνο φανταστικά στοιχεία · Δεν γίνεται πραγματική κράτηση' : 'Fictional details only · No real appointment is made'}</p></div>
