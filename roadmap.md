@@ -9,3 +9,4 @@
 - [x] Replace the overlapping calendar popover with an exclusive date-selection dialog and verify selection, dismissal and rescheduling in both languages.
 - [x] Enhance bright booking cards, amber selection borders and price/opening-hours hierarchy; verify mobile and desktop layout without changing booking rules.
 - [x] Clarify calendar month boundaries and add an unclipped selected-date footer with explicit Apply; verify small mobile and desktop booking/rescheduling in both languages.
+- [x] Add bounded text-size controls, bilingual accessible labels, visible keyboard focus and larger touch targets; verify enlarged mobile layouts and the booking flow.

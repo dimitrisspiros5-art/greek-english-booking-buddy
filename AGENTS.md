@@ -36,3 +36,4 @@ use the editor.
 - Define visual roles and reusable layout styles in the global design system, and use Button variants for booking selections and actions.
 - Use the shared accessible Dialog for the full date picker, with a localized close control and an inert quick-date view while open, so focus and date selection stay exclusive.
 - Keep a draft date inside the calendar until Apply is pressed; hide outside-month days and use a full-width footer so month navigation and cancellation cannot alter the booking accidentally.
+- Keep text-size preferences in the shared in-memory context and synchronize language and text-scale attributes on the document; this keeps all screens and portaled calendars consistent without storing demo data.
