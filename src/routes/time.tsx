@@ -22,6 +22,7 @@ function Time() {
   const [windowStart, setWindowStart] = useState(() => windowStartFor(initialDay, minDay));
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => parseDay(initialDay));
+  const [calendarDay, setCalendarDay] = useState(initialDay);
   const [time, setTime] = useState('');
   const [name, setName] = useState(editing && appointment ? appointment.name : '');
   const [phone, setPhone] = useState(editing && appointment ? appointment.phone : '');
@@ -37,7 +38,7 @@ function Time() {
     return `${clock(start)} – ${clock(end)}`;
   }).join(' · ');
   const visibleDays = windowDays(windowStart, 5);
-  const selectedDate = parseDay(day);
+  const selectedDate = parseDay(calendarDay);
   const minParsed = parseDay(minDay);
   const minDate = new Date(minParsed.getFullYear(), minParsed.getMonth(), minParsed.getDate());
   if (ids.length === 0) return <BookingShell step={2} back="/services"><PageTitle eyebrow={el ? 'ΤΟ ΡΑΝΤΕΒΟΥ ΣΟΥ' : 'YOUR APPOINTMENT'} title={el ? 'Επίλεξε πρώτα υπηρεσία' : 'Choose a service first'}/><Button variant="booking" size="action" asChild><Link to="/services">{el ? 'Επιλογή υπηρεσίας' : 'Choose a service'}<ArrowRight/></Link></Button></BookingShell>;
@@ -64,7 +65,7 @@ function Time() {
     <section className="date-section"><div className={calendarOpen ? 'quick-days invisible' : 'quick-days'} aria-hidden={calendarOpen} inert={calendarOpen}><div className="section-heading"><h2>{formatDay(day, lang, { month: 'long', year: 'numeric' })}</h2><div className="flex gap-1"><Button variant="ghost" size="icon" type="button" disabled={windowStart <= minDay} aria-label={el ? 'Προηγούμενες ημέρες' : 'Previous days'} onClick={() => shiftWindow(-5)}><ChevronLeft/></Button><Button variant="ghost" size="icon" type="button" aria-label={el ? 'Επόμενες ημέρες' : 'Next days'} onClick={() => shiftWindow(5)}><ChevronRight/></Button></div></div>
     <div className="day-grid">{visibleDays.map(d => <Button key={d} type="button" variant={day === d ? 'activeSlot' : 'choice'} className="day-choice" disabled={!isBookableDay(d)} title={openingShifts(d).length === 0 ? closedSunday : undefined} aria-label={`${formatDay(d, lang, { weekday: 'long', day: 'numeric', month: 'long' })}${openingShifts(d).length === 0 ? ` · ${closedSunday}` : ''}`} aria-pressed={day === d} onClick={() => pickDay(d)}><span>{formatDay(d, lang, { weekday: 'short' }).replace('.', '')}</span><strong>{Number(d.slice(-2))}</strong></Button>)}</div>
     <p className="demo-note">{closedSunday}</p></div>
-    <Dialog open={calendarOpen} onOpenChange={open => { if (open) setCalendarMonth(parseDay(day)); setCalendarOpen(open); }}>
+    <Dialog open={calendarOpen} onOpenChange={open => { if (open) { setCalendarMonth(parseDay(day)); setCalendarDay(day); } setCalendarOpen(open); }}>
       <DialogTrigger asChild>
         <Button type="button" variant="choice" className="calendar-trigger" aria-expanded={calendarOpen}>
           <span><CalendarDays size={15}/>{el ? 'Πλήρες ημερολόγιο' : 'Full calendar'}</span>
@@ -76,8 +77,10 @@ function Time() {
         <Calendar
           mode="single"
           required
+          showOutsideDays={false}
+          fixedWeeks
           selected={selectedDate}
-          onSelect={picked => { if (!picked) { setCalendarOpen(false); return; } pickDay(toDayString(picked), true); setCalendarOpen(false); }}
+          onSelect={picked => { if (picked && isBookableDay(toDayString(picked))) setCalendarDay(toDayString(picked)); }}
           month={calendarMonth}
           onMonthChange={setCalendarMonth}
           disabled={[{ before: minDate }, { dayOfWeek: [0] }]}
@@ -88,7 +91,11 @@ function Time() {
           labels={{ labelPrevious: () => (el ? 'Προηγούμενος μήνας' : 'Previous month'), labelNext: () => (el ? 'Επόμενος μήνας' : 'Next month') }}
           className="booking-calendar pointer-events-auto"
         />
-         <div className="calendar-footer"><span>{el ? 'Επιλεγμένη' : 'Selected'}</span><strong>{formatDay(day, lang, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' })}</strong><span>{closedSunday}</span></div>
+         <div className="calendar-footer">
+           <div className="calendar-selection" aria-live="polite"><span>{el ? 'Επιλεγμένη:' : 'Selected:'}</span><strong>{formatDay(calendarDay, lang, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</strong></div>
+           <Button type="button" variant="booking" className="calendar-apply" disabled={!isBookableDay(calendarDay)} onClick={() => { pickDay(calendarDay, true); setCalendarOpen(false); }}>{el ? 'Εφαρμογή ημερομηνίας' : 'Apply date'}<ArrowRight size={16}/></Button>
+           <span className="calendar-closed-note">{closedSunday}</span>
+         </div>
       </DialogContent>
     </Dialog></section>
     <section className="time-section"><h2 className="section-heading">{el ? 'Διαθέσιμες ώρες' : 'Available times'}<Clock size={15}/></h2><p className="opening-hours"><span>{el ? 'Ωράριο' : 'Opening hours'}</span><strong>{hours || closedSunday}</strong></p><div className="time-grid">{times.map(t => <Button key={t} type="button" variant={time === t ? 'activeSlot' : 'slot'} className="time-choice" disabled={!isAvailable(day, t, chosenBarber, total.minutes)} aria-pressed={time === t} onClick={() => setTime(t)}>{t}</Button>)}</div><div className="availability-key"><span><i className="available-key"/>{el ? 'Διαθέσιμη' : 'Available'}</span><span><i className="unavailable-key"/>{el ? 'Κλεισμένη' : 'Booked'}</span></div></section>

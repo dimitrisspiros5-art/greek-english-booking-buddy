@@ -276,12 +276,20 @@
 .calendar-dialog-heading { display: flex; align-items: center; gap: 10px; padding: 22px 52px 18px 20px; border-bottom: 1px solid var(--border); }
 .calendar-dialog-heading > svg { color: var(--primary); flex-shrink: 0; }
 .calendar-dialog-heading h2 { font-size: 16px; line-height: 1.4; }
-.booking-calendar { margin: 8px auto; font-family: var(--font-sans); background: var(--card); --cell-size: 2.35rem; }
-.booking-calendar button[data-selected-single=true] { background: var(--card); color: var(--primary); border: 1px solid var(--primary); font-weight: 700; box-shadow: var(--selection-shadow); }
-.booking-calendar .rdp-caption_label { text-transform: capitalize; font-weight: 600; color: var(--foreground); }
-.calendar-footer { border-top: 1px solid var(--border); background: var(--background); padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 12px; font-size: 11px; line-height: 1.5; color: var(--muted-foreground); }
-.calendar-footer strong { color: var(--foreground); font-weight: 600; text-transform: capitalize; text-align: right; }
-.calendar-footer > span:last-child:not(:first-child) { grid-column: 1 / -1; }
+.booking-calendar { margin: 0; width: 100%; min-width: 0; padding: 16px 12px; font-family: var(--font-sans); background: var(--card); --cell-size: 2.5rem; }
+.booking-calendar .rdp-months { width: 100%; }
+.booking-calendar .rdp-month_caption { height: 44px; padding: 0 44px; }
+.booking-calendar .rdp-button_previous, .booking-calendar .rdp-button_next { width: 44px; height: 44px; color: var(--foreground); border: 1px solid var(--border); border-radius: var(--radius); }
+.booking-calendar .rdp-week { margin-top: 4px; }
+.booking-calendar .rdp-day { flex: 1 1 0; min-width: 0; }
+.booking-calendar .rdp-day button { min-width: 0; min-height: 36px; font-size: 13px; }
+.booking-calendar button[data-selected-single=true] { background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--primary); font-weight: 700; box-shadow: var(--action-shadow); }
+.booking-calendar .rdp-caption_label { text-transform: capitalize; font-size: 15px; line-height: 1.4; font-weight: 650; color: var(--foreground); text-align: center; }
+.calendar-footer { border-top: 1px solid var(--border); background: var(--background); padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 12px; line-height: 1.5; color: var(--muted-foreground); }
+.calendar-selection { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.calendar-selection strong { color: var(--foreground); font-weight: 600; text-transform: capitalize; overflow-wrap: anywhere; }
+.calendar-apply { width: 100%; min-height: 44px; height: auto; white-space: normal; padding: 10px 12px; font-size: 13px; }
+.calendar-closed-note { font-size: 11px; text-align: center; }
 .time-section { margin-top: 26px; }
 .opening-hours { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px; margin: -2px 0 16px; padding-left: 10px; border-left: 2px solid var(--primary); font-size: 11px; line-height: 1.6; }
 .opening-hours > span { color: var(--muted-foreground); }

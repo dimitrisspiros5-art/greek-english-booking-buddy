@@ -35,3 +35,4 @@ use the editor.
 - Derive slots, closed-date guards and demo occupancy from the shared booking module for both booking and rescheduling; measure the empty-availability horizon in calendar days to avoid month-boundary and DST inconsistencies.
 - Define visual roles and reusable layout styles in the global design system, and use Button variants for booking selections and actions.
 - Use the shared accessible Dialog for the full date picker, with a localized close control and an inert quick-date view while open, so focus and date selection stay exclusive.
+- Keep a draft date inside the calendar until Apply is pressed; hide outside-month days and use a full-width footer so month navigation and cancellation cannot alter the booking accidentally.
